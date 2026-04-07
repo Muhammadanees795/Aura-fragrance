@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Fragrances | Premium Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <style>
+       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #dfb76c;
+            --dark: #111111;
+            --light-grey: #f8f8f8;
+            --text-dark: #1e1e1e;
+            --border-light: #eaeaea;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo, .section-title, .product-card h3, .collection-item h2 {
+            font-family: 'Cinzel', serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--dark);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .burger-icon {
+            font-size: 26px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--dark);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .cart-btn {
+            background: var(--dark);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.25s;
+        }
+
+        .cart-btn:hover {
+            background: #2a2a2a;
+            transform: scale(0.97);
+        }
+
+        #cart-count {
+            background: var(--gold);
+            color: var(--dark);
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 280px;
+            height: 100%;
+            background: var(--dark);
+            z-index: 2001;
+            transition: 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            padding: 60px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .mobile-menu.active {
+            left: 0;
+        }
+
+        .mobile-menu a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .mobile-menu a:hover { color: var(--gold); }
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1600&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+        }
+
+        .btn-shop {
+            border: 2px solid var(--gold);
+            background: transparent;
+            padding: 12px 36px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-shop:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 60px 0 35px;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 2px;
+            background: var(--gold);
+            margin: 12px auto 0;
+        }
+
+        /* ====== PRODUCT CARDS - INCREASED SPACING ====== */
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px 40px;
+            padding: 0 10% 60px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 25px 22px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.15);
+            border-color: var(--gold);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: #f5f5f5;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin: 15px 0 8px;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1.35rem;
+            margin: 15px 0 20px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 14px 12px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            font-size: 13px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .view-all-wrapper {
+            text-align: center;
+            margin: 20px 0 60px;
+        }
+        .btn-view-all {
+            background: #000000;
+            color: white;
+            border: none;
+            padding: 16px 56px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            transition: 0.25s;
+            border-radius: 60px;
+        }
+        .btn-view-all:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(0.98);
+        }
+
+        /* ====== OUR COLLECTION - INCREASED SPACING ====== */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            padding: 0 10% 80px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .collection-item {
+            height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .collection-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 55px rgba(0,0,0,0.25);
+        }
+
+        .collection-item::before {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.4);
+            transition: 0.4s ease;
+        }
+        .collection-item:hover::before { 
+            background: rgba(0,0,0,0.6); 
+        }
+        .collection-item h2, .btn-collection {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+        .collection-item h2 {
+            font-size: 3rem;
+            letter-spacing: 6px;
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+            margin-bottom: 15px;
+        }
+        .collection-item:hover h2 {
+            letter-spacing: 8px;
+        }
+        .btn-collection {
+            background: #000;
+            color: #fff;
+            padding: 14px 45px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 60px;
+            margin-top: 25px;
+            transition: 0.3s;
+            font-size: 15px;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+        }
+        .btn-collection:hover { 
+            background: var(--gold); 
+            color: #000;
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .sidebar {
+            position: fixed; top: 0; right: -100%;
+            width: 400px; height: 100%;
+            background: white; z-index: 2100;
+            box-shadow: -8px 0 30px rgba(0,0,0,0.1);
+            transition: 0.35s; padding: 30px 28px;
+            display: flex; flex-direction: column;
+        }
+        .sidebar.open { right: 0; }
+        @media (max-width: 500px) { .sidebar { width: 100%; } }
+
+        /* extended page (all fragrances) */
+        .extended-page {
+            display: none;
+            padding: 20px 8% 60px;
+            background: #ffffff;
+        }
+        .extended-page.active {
+            display: block;
+        }
+        .main-page {
+            display: block;
+        }
+        .main-page.hide-main {
+            display: none;
+        }
+        .back-home-btn {
+            background: transparent;
+            border: 2px solid var(--dark);
+            padding: 12px 28px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            border-radius: 50px;
+        }
+        .back-home-btn:hover {
+            background: var(--dark);
+            color: white;
+        }
+        .full-collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 25px;
+        }
+        .page-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            margin: 25px 0 25px;
+            letter-spacing: 3px;
+            border-left: 6px solid var(--gold);
+            padding-left: 25px;
+        }
+
+        /* Contact Page Styles */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 40px;
+        }
+        .contact-info {
+            background: #f9f9f9;
+            padding: 35px;
+            border-radius: 20px;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+        .contact-detail {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .contact-detail .icon {
+            font-size: 24px;
+            min-width: 40px;
+        }
+        .contact-detail p {
+            font-size: 16px;
+            color: #555;
+        }
+        .contact-form {
+            background: #fff;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-light);
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+        }
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .contact-form button {
+            background: var(--dark);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .contact-form button:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .social-links {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .social-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .products-container {
+                padding: 0 6% 50px;
+                gap: 35px;
+            }
+            .collection-grid {
+                padding: 0 6% 70px;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .products-container {
+                padding: 0 5% 40px;
+                gap: 30px;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+            .collection-grid {
+                gap: 30px;
+                padding: 0 5% 60px;
+            }
+            .collection-item {
+                height: 420px;
+            }
+            .collection-item h2 {
+                font-size: 2.4rem;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-container {
+                padding: 0 4% 35px;
+                gap: 25px;
+            }
+            .product-card {
+                padding: 18px 15px 22px;
+            }
+            .product-card img {
+                height: 240px;
+            }
+            .product-card h3 {
+                font-size: 1.25rem;
+            }
+            .collection-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 5% 50px;
+            }
+            .collection-item {
+                height: 380px;
+            }
+            .collection-item h2 {
+                font-size: 2.2rem;
+            }
+            .btn-view-all {
+                padding: 12px 40px;
+                font-size: 14px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-container {
+                padding: 0 3% 30px;
+                gap: 20px;
+            }
+            .product-card img {
+                height: 210px;
+            }
+            .collection-item {
+                height: 320px;
+            }
+            .collection-item h2 {
+                font-size: 1.8rem;
+                letter-spacing: 3px;
+            }
+            .btn-collection {
+                padding: 10px 32px;
+                font-size: 13px;
+            }
+        }
+
+        footer {
+            background: var(--dark);
+            color: #aaa;
+            padding: 50px 5% 25px;
+            margin-top: 30px;
+        }
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 40px;
+        }
+        footer a { color: #bbb; text-decoration: none; cursor: pointer; }
+        footer a:hover { color: var(--gold); }
+        hr { border-color: #2a2a2a; margin: 25px 0; }
+   </style>
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <button class="burger-icon" onclick="toggleMenu()">☰</button>
+        <a href="#" class="logo" id="homeLogo">AURA</a>
+    </div>
+    <div class="header-btns">
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 CART <span id="cart-count">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <span class="close-menu" onclick="toggleMenu()">&times;</span>
+    <a onclick="toggleMenu(); showMainPage()">Home</a>
+    <a onclick="toggleMenu(); showMainPage(); scrollToShop()">Collection</a>
+    <a onclick="toggleMenu(); showContactPage()">Contact</a>
+</div>
+
+<!-- MAIN PAGE (static product cards) -->
+<div id="mainPage" class="main-page">
+    <section class="hero">
+        <h1>ELEGANCE IN EVERY DROP</h1>
+        <p>Experience the art of luxury perfumery with our signature scents.</p>
+        <a class="btn-shop" onclick="scrollToShop()">SHOP NOW</a>
+    </section>
+
+    <h2 class="section-title" id="shop">OUR RECOMMENDATION</h2>
+    <div class="products-container">
+        <div class="product-card">
+            <img src="midhnight.jpg" alt="Midnight Musk">
+            <h3>Midnight Musk</h3>
+            <p class="price">$85</p>
+            <button class="add-to-cart" onclick="addToCart(1, 'Midnight Musk', 85)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="velvet night.jpg" alt="Velvet Night">
+            <h3>Velvet Night</h3>
+            <p class="price">$95</p>
+            <button class="add-to-cart" onclick="addToCart(2, 'Velvet Night', 95)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="golden amber.webp" alt="Golden Amber">
+            <h3>Golden Amber</h3>
+            <p class="price">$120</p>
+            <button class="add-to-cart" onclick="addToCart(3, 'Golden Amber', 120)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="ocean.jpg" alt="Ocean Breeze">
+            <h3>Ocean Breeze</h3>
+            <p class="price">$70</p>
+            <button class="add-to-cart" onclick="addToCart(4, 'Ocean Breeze', 70)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="VanillaSmoke_Studio.webp" alt="Vanilla Smoke">
+            <h3>Vanilla Smoke</h3>
+            <p class="price">$99</p>
+            <button class="add-to-cart" onclick="addToCart(7, 'Vanilla Smoke', 99)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="Cedar_spice.webp" alt="Cedar & Spice">
+            <h3>Cedar & Spice</h3>
+            <p class="price">$115</p>
+            <button class="add-to-cart" onclick="addToCart(8, 'Cedar & Spice', 115)">ADD TO CART</button>
+        </div>
+    </div>
+
+    <div class="view-all-wrapper">
+        <button class="btn-view-all" id="viewAllBtn">✦ VIEW ALL ✦</button>
+    </div>
+
+    <section class="our-collection">
+        <h2 class="section-title">OUR COLLECTION</h2>
+        <div class="collection-grid">
+            <div class="collection-item" style="background-image: url(pexels-olly-994234-1024x752.jpg);">
+                <h2>For Women</h2>
+                <button class="btn-collection" id="shopWomenBtn">SHOP NOW</button>
+            </div>
+            <div class="collection-item" style="background-image: url(aax-1024x683.jpg);">
+                <h2>For Men</h2>
+                <button class="btn-collection" id="shopMenBtn">SHOP NOW</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- EXTENDED PAGE: ALL FRAGRANCES -->
+<div id="extendedPage" class="extended-page">
+    <button class="back-home-btn" id="backToHomeBtn">← BACK TO HOME</button>
+    <div class="page-heading">✦ COMPLETE FRAGRANCE LIBRARY ✦</div>
+    <div class="full-collection-grid">
+        <div class="product-card">
+            <img src="roise noir.webp" alt="Rose Noir">
+            <h3>Rose Noir</h3>
+            <p class="price">$110</p>
+            <button class="add-to-cart" onclick="addToCart(5, 'Rose Noir', 110)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="sental.jpg" alt="Santal Royal">
+            <h3>Santal Royal</h3>
+            <p class="price">$145</p>
+            <button class="add-to-cart" onclick="addToCart(6, 'Santal Royal', 145)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="VanillaSmoke_Studio.webp" alt="Vanilla Smoke">
+            <h3>Vanilla Smoke</h3>
+            <p class="price">$99</p>
+            <button class="add-to-cart" onclick="addToCart(7, 'Vanilla Smoke', 99)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="Cedar_spice.webp" alt="Cedar & Spice">
+            <h3>Cedar & Spice</h3>
+            <p class="price">$115</p>
+            <button class="add-to-cart" onclick="addToCart(8, 'Cedar & Spice', 115)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="jasminie.jpg" alt="Jasmine Petals">
+            <h3>Jasmine Petals</h3>
+            <p class="price">$88</p>
+            <button class="add-to-cart" onclick="addToCart(9, 'Jasmine Petals', 88)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="oud.jpg" alt="Oud Oasis">
+            <h3>Oud Oasis</h3>
+            <p class="price">$155</p>
+            <button class="add-to-cart" onclick="addToCart(10, 'Oud Oasis', 155)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="ambersaffronedpstyleshot.webp" alt="Amber Saffron">
+            <h3>Amber Saffron</h3>
+            <p class="price">$130</p>
+            <button class="add-to-cart" onclick="addToCart(11, 'Amber Saffron', 130)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="whitemusk_0fc4ac16-7cdb-4934-a6cf-4cb4e341e13b.webp" alt="White Musk">
+            <h3>White Musk</h3>
+            <p class="price">$95</p>
+            <button class="add-to-cart" onclick="addToCart(12, 'White Musk', 95)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="golden amber.webp" alt="Golden Amber">
+            <h3>Golden Amber</h3>
+            <p class="price">$120</p>
+            <button class="add-to-cart" onclick="addToCart(3, 'Golden Amber', 120)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="ocean.jpg" alt="Ocean Breeze">
+            <h3>Ocean Breeze</h3>
+            <p class="price">$70</p>
+            <button class="add-to-cart" onclick="addToCart(4, 'Ocean Breeze', 70)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="midhnight.jpg" alt="Midnight Musk">
+            <h3>Midnight Musk</h3>
+            <p class="price">$85</p>
+            <button class="add-to-cart" onclick="addToCart(1, 'Midnight Musk', 85)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="velvet night.jpg" alt="Velvet Night">
+            <h3>Velvet Night</h3>
+            <p class="price">$95</p>
+            <button class="add-to-cart" onclick="addToCart(2, 'Velvet Night', 95)">ADD TO CART</button>
+        </div>
+    </div>
+</div>
+
+<!-- WOMEN PAGE -->
+<div id="womenPage" class="extended-page">
+    <button class="back-home-btn" onclick="showMainPage()">← BACK TO HOME</button>
+    <div class="page-heading">✦ WOMEN'S COLLECTION ✦</div>
+    <div class="full-collection-grid">
+        <div class="product-card">
+            <img src="roise noir.webp" alt="Rose Noir">
+            <h3>Rose Noir</h3>
+            <p class="price">$110</p>
+            <button class="add-to-cart" onclick="addToCart(5, 'Rose Noir', 110)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="jasminie.jpg" alt="Jasmine Petals">
+            <h3>Jasmine Petals</h3>
+            <p class="price">$88</p>
+            <button class="add-to-cart" onclick="addToCart(9, 'Jasmine Petals', 88)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="VanillaSmoke_Studio.webp" alt="Vanilla Smoke">
+            <h3>Vanilla Smoke</h3>
+            <p class="price">$99</p>
+            <button class="add-to-cart" onclick="addToCart(7, 'Vanilla Smoke', 99)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="whitemusk_0fc4ac16-7cdb-4934-a6cf-4cb4e341e13b.webp" alt="White Musk">
+            <h3>White Musk</h3>
+            <p class="price">$95</p>
+            <button class="add-to-cart" onclick="addToCart(12, 'White Musk', 95)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="ambersaffronedpstyleshot.webp" alt="Amber Saffron">
+            <h3>Amber Saffron</h3>
+            <p class="price">$130</p>
+            <button class="add-to-cart" onclick="addToCart(11, 'Amber Saffron', 130)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="velvet night.jpg" alt="Velvet Night">
+            <h3>Velvet Night</h3>
+            <p class="price">$95</p>
+            <button class="add-to-cart" onclick="addToCart(2, 'Velvet Night', 95)">ADD TO CART</button>
+        </div>
+    </div>
+</div>
+
+<!-- MEN PAGE -->
+<div id="menPage" class="extended-page">
+    <button class="back-home-btn" onclick="showMainPage()">← BACK TO HOME</button>
+    <div class="page-heading">✦ MEN'S COLLECTION ✦</div>
+    <div class="full-collection-grid">
+        <div class="product-card">
+            <img src="sental.jpg" alt="Santal Royal">
+            <h3>Santal Royal</h3>
+            <p class="price">$145</p>
+            <button class="add-to-cart" onclick="addToCart(6, 'Santal Royal', 145)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="Cedar_spice.webp" alt="Cedar & Spice">
+            <h3>Cedar & Spice</h3>
+            <p class="price">$115</p>
+            <button class="add-to-cart" onclick="addToCart(8, 'Cedar & Spice', 115)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="oud.jpg" alt="Oud Oasis">
+            <h3>Oud Oasis</h3>
+            <p class="price">$155</p>
+            <button class="add-to-cart" onclick="addToCart(10, 'Oud Oasis', 155)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="midhnight.jpg" alt="Midnight Musk">
+            <h3>Midnight Musk</h3>
+            <p class="price">$85</p>
+            <button class="add-to-cart" onclick="addToCart(1, 'Midnight Musk', 85)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="golden amber.webp" alt="Golden Amber">
+            <h3>Golden Amber</h3>
+            <p class="price">$120</p>
+            <button class="add-to-cart" onclick="addToCart(3, 'Golden Amber', 120)">ADD TO CART</button>
+        </div>
+        <div class="product-card">
+            <img src="ocean.jpg" alt="Ocean Breeze">
+            <h3>Ocean Breeze</h3>
+            <p class="price">$70</p>
+            <button class="add-to-cart" onclick="addToCart(4, 'Ocean Breeze', 70)">ADD TO CART</button>
+        </div>
+    </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contactPage" class="extended-page">
+    <button class="back-home-btn" onclick="showMainPage()">← BACK TO HOME</button>
+    <div class="page-heading">✦ CONTACT US ✦</div>
+    <div class="contact-container">
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-detail">
+                    <div class="icon">📍</div>
+                    <p>123 Luxury Avenue, New York, NY 10001, USA</p>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">📞</div>
+                    <p>+1 (800) 123-4567</p>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">✉️</div>
+                    <p>hello@aurafragrances.com</p>
+                </div>
+                <div class="contact-detail">
+                    <div class="icon">🕒</div>
+                    <p>Mon - Sat: 9:00 AM - 8:00 PM<br>Sunday: Closed</p>
+                </div>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send us a Message</h3>
+                <form id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit">SEND MESSAGE</button>
+                </form>
+                <p style="font-size: 12px; color: #999; margin-top: 15px;">We'll get back to you within 24 hours.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="sidebar" id="sidebar">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 18px;">
+        <h3 style="font-family: 'Cinzel';">YOUR CART</h3>
+        <button onclick="toggleCart()" style="background:none; border:none; font-size:28px; cursor:pointer;">&times;</button>
+    </div>
+    <div id="cart-items" style="flex: 1; overflow-y: auto; margin-top: 20px;">
+        <p style="color:#999; text-align:center;">Your cart is empty.</p>
+    </div>
+    <div style="border-top: 1px solid #eee; padding-top: 20px; display: flex; justify-content: space-between; font-weight: bold;">
+        <span>Subtotal:</span>
+        <span>$<span id="total-price">0</span></span>
+    </div>
+    <button style="width: 100%; padding: 15px; background: var(--gold); border: none; margin-top: 20px; font-weight: bold; cursor: pointer; border-radius: 50px;">CHECKOUT →</button>
+</div>
+
+<footer id="contact">
+    <div class="footer-inner">
+        <div><h3 style="color:var(--gold); margin-bottom: 15px;">AURA</h3><p style="font-size: 14px;">Luxury fragrances crafted for the exceptional.</p></div>
+        <div>
+            <h4>Quick Links</h4>
+            <ul style="list-style:none; line-height:2;">
+                <li><a onclick="showMainPage()">Home</a></li>
+                <li><a onclick="showMainPage(); scrollToShop()">Collection</a></li>
+                <li><a onclick="showContactPage()">Contact</a></li>
+            </ul>
+        </div>
+        <div><h4>Follow Us</h4><div> IG | FB | TW </div><p style="margin-top: 12px;">@aura_fragrances</p></div>
+        <div><h4>Newsletter</h4><div style="display:flex;"><input type="email" placeholder="Email" style="background:#222; border:none; padding:10px; color:white; border-radius: 30px 0 0 30px;"><button style="background:var(--gold); border:none; padding:0 18px; border-radius: 0 30px 30px 0; cursor:pointer;">GO</button></div></div>
+    </div>
+    <hr>
+    <p style="text-align:center; font-size:12px;">&copy; 2026 Aura Fragrances — All Rights Reserved</p>
+</footer>
+
+<script>
+    // Cart array
+    let cart = [];
+
+    // Helper functions
+    function toggleMenu() {
+        document.getElementById('mobileMenu').classList.toggle('active');
+    }
+
+    function toggleCart() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function updateCartUI() {
+        const itemsDiv = document.getElementById('cart-items');
+        const totalSpan = document.getElementById('total-price');
+        const countSpan = document.getElementById('cart-count');
+        countSpan.innerText = cart.length;
+
+        if (cart.length === 0) {
+            itemsDiv.innerHTML = "<p style='color:#999; text-align:center;'>Your cart is empty.</p>";
+            totalSpan.innerText = "0";
+            return;
+        }
+
+        let total = 0;
+        itemsDiv.innerHTML = cart.map((item, idx) => {
+            total += item.price;
+            return `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 18px; border-bottom: 1px solid #f0f0f0; padding-bottom: 12px;">
+                    <div><p style="font-weight:600">${item.name}</p><small>$${item.price}</small></div>
+                    <button onclick="removeFromCart(${idx})" style="color:#aa3e3e; background:none; border:none; font-size:20px; cursor:pointer;">✕</button>
+                </div>
+            `;
+        }).join('');
+        totalSpan.innerText = total;
+    }
+
+    window.addToCart = function(id, name, price) {
+        cart.push({ id, name, price });
+        updateCartUI();
+        document.getElementById('sidebar').classList.add('open');
+    };
+
+    window.removeFromCart = function(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    };
+
+    // Page elements
+    const mainPage = document.getElementById('mainPage');
+    const extendedPage = document.getElementById('extendedPage');
+    const womenPage = document.getElementById('womenPage');
+    const menPage = document.getElementById('menPage');
+    const contactPage = document.getElementById('contactPage');
+    
+    const viewAllBtn = document.getElementById('viewAllBtn');
+    const backBtn = document.getElementById('backToHomeBtn');
+    const homeLogo = document.getElementById('homeLogo');
+    const shopWomenBtn = document.getElementById('shopWomenBtn');
+    const shopMenBtn = document.getElementById('shopMenBtn');
+
+    function hideAllPages() {
+        mainPage.style.display = 'none';
+        extendedPage.style.display = 'none';
+        womenPage.style.display = 'none';
+        menPage.style.display = 'none';
+        contactPage.style.display = 'none';
+        mainPage.classList.remove('hide-main');
+        extendedPage.classList.remove('active');
+    }
+
+    function showMainPage() {
+        hideAllPages();
+        mainPage.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showExtendedPage() {
+        hideAllPages();
+        extendedPage.style.display = 'block';
+        extendedPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showWomenPage() {
+        hideAllPages();
+        womenPage.style.display = 'block';
+        womenPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMenPage() {
+        hideAllPages();
+        menPage.style.display = 'block';
+        menPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showContactPage() {
+        hideAllPages();
+        contactPage.style.display = 'block';
+        contactPage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToShop() {
+        if (mainPage.style.display === 'block') {
+            const shopSection = document.getElementById('shop');
+            if (shopSection) shopSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            showMainPage();
+            setTimeout(() => {
+                document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    }
+
+    // Event listeners
+    if (viewAllBtn) viewAllBtn.addEventListener('click', showExtendedPage);
+    if (backBtn) backBtn.addEventListener('click', showMainPage);
+    if (homeLogo) homeLogo.addEventListener('click', (e) => { e.preventDefault(); showMainPage(); });
+    if (shopWomenBtn) shopWomenBtn.addEventListener('click', (e) => { e.preventDefault(); showWomenPage(); });
+    if (shopMenBtn) shopMenBtn.addEventListener('click', (e) => { e.preventDefault(); showMenPage(); });
+
+    // Contact form submit
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+    }
+
+    // Initial state
+    showMainPage();
+    updateCartUI();
+</script>
+</body>
+</html>
